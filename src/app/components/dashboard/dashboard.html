@@ -1,0 +1,50 @@
+<div class="row">
+
+    <div class="col-md-4 mb-4">
+        <div class="card border-0 shadow-sm bg-primary text-white h-100">
+            <div class="card-body text-center p-4">
+                <i class="bi bi-list-stars display-4 opacity-50"></i>
+                <h3 class="card-title mt-3">Test Master</h3>
+                <p class="card-text">Total Available Tests</p>
+                <h2 class="display-4 fw-bold">{{ totalTests }}</h2>
+                <a routerLink="/test-master" class="btn btn-light btn-sm mt-3 px-3">Manage Inventory</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card border-0 shadow-sm bg-success text-white h-100">
+            <div class="card-body text-center p-4">
+                <i class="bi bi-calendar-check display-4 opacity-50"></i>
+                <h3 class="card-title mt-3">Today's Orders</h3>
+                <p class="card-text">New Lab Requests</p>
+                <h2 class="display-4 fw-bold">{{ totalOrdersToday }}</h2>
+                <a routerLink="/test-order" class="btn btn-light btn-sm mt-3 px-3">View Orders</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card border-0 shadow-sm bg-warning text-dark h-100">
+            <div class="card-body text-center p-4">
+                <i class="bi bi-hourglass-split display-4 opacity-50"></i>
+                <h3 class="card-title mt-3">Pending Results</h3>
+                <p class="card-text">Awaiting Lab Entry</p>
+                <h2 class="display-4 fw-bold">{{ pendingResults }}</h2>
+                <a routerLink="/result-entry" class="btn btn-dark btn-sm mt-3 px-3">Submit Results</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card border-0 shadow-sm bg-info text-dark h-100">
+            <div class="card-body text-center p-4">
+                <i class="bi bi-check-circle display-4 opacity-50"></i>
+                <h3 class="card-title mt-3">Completed</h3>
+                <p class="card-text">Finalized Lab Reports</p>
+                <h2 class="display-4 fw-bold">{{ totalCompleted }}</h2>
+                <a routerLink="/order-history" class="btn btn-dark btn-sm mt-3 px-3">View History</a>
+            </div>
+        </div>
+    </div>
+</div>

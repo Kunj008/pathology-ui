@@ -1,0 +1,60 @@
+<div class="row">
+    <div class="col-md-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="text-primary"><i class="bi bi-clock-history me-2"></i> Order History</h2>
+            <button class="btn btn-outline-primary btn-sm" (click)="loadAllOrders()" [disabled]="loading">
+                <i class="bi bi-arrow-clockwise me-1"></i> Refresh
+            </button>
+        </div>
+
+        <div class="card shadow-sm">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Order #</th>
+                                <th>Date</th>
+                                <th>Patient Name</th>
+                                <th>Test</th>
+                                <th>Status</th>
+                                <th>Result</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let order of orders">
+                                <td class="fw-bold text-muted">{{ order.orderNumber }}</td>
+                                <td>{{ order.orderDate | date:'mediumDate' }}</td>
+                                <td>{{ order.patientName }}</td>
+                                <td>{{ order.testName }}</td>
+                                <td>
+                                    <span [class]="getStatusClass(order.status)">{{ order.status }}</span>
+                                </td>
+                                <td>
+                                    <span *ngIf="order.status === 'COMPLETED'">
+                                        <span class="badge bg-success shadow-sm">
+                                            {{ order.resultValue }}
+                                        </span>
+                                    </span>
+                                    <span *ngIf="order.status !== 'COMPLETED'" class="text-muted small italic">
+                                        -
+                                    </span>
+                                </td>
+                            </tr>
+                            <tr *ngIf="orders.length === 0 && !loading">
+                                <td colspan="6" class="text-center py-5 text-muted">
+                                    <i class="bi bi-inbox display-4 d-block mb-3 opacity-25"></i>
+                                    No orders found.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div *ngIf="loading" class="card-footer text-center py-3 bg-white">
+                <div class="spinner-border spinner-border-sm text-primary me-2" role="status"></div>
+                <span class="text-muted">Loading history...</span>
+            </div>
+        </div>
+    </div>
+</div>

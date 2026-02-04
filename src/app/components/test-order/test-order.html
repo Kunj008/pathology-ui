@@ -1,0 +1,108 @@
+<div class="row">
+    <div class="col-md-12 mb-4">
+        <div class="card shadow-sm border-0">
+            <div class="card-body bg-light">
+                <h2 class="h4 mb-0 text-primary d-flex align-items-center">
+                    <i class="bi bi-cart-plus me-2"></i> Create Lab Request
+                </h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-5">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white">
+                <h5 class="card-title mb-0">Patient & Test Details</h5>
+            </div>
+            <div class="card-body">
+                <div *ngIf="successMessage" class="alert alert-success alert-dismissible fade show">
+                    {{ successMessage }}
+                    <button type="button" class="btn-close" (click)="successMessage = ''"></button>
+                </div>
+
+                <form [formGroup]="orderForm" (ngSubmit)="onSubmit()">
+                    <div class="mb-3">
+                        <label class="form-label">Patient Name</label>
+                        <input type="text" class="form-control" formControlName="patientName" placeholder="Full Name">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Phone Number</label>
+                        <input type="text" class="form-control" formControlName="phone" placeholder="10 Digit Number">
+                        <div *ngIf="orderForm.get('phone')?.touched && orderForm.get('phone')?.invalid"
+                            class="text-danger small">
+                            Please enter a valid 10-digit phone number.
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Search & Select Test</label>
+                        <input type="text" class="form-control" list="testOptions" formControlName="testSearch"
+                            (change)="onTestSearch($event)" placeholder="Type to search test...">
+                        <datalist id="testOptions">
+                            <option *ngFor="let test of availableTests"
+                                [value]="test.name + (test.code ? ' (' + test.code + ')' : '')">
+                            </option>
+                        </datalist>
+                        <input type="hidden" formControlName="testMasterId">
+                        <div *ngIf="availableTests.length === 0" class="form-text text-warning">
+                            <i class="bi bi-exclamation-triangle"></i> No tests available. Please add them in Test
+                            Master.
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Order Date</label>
+                        <input type="date" class="form-control" formControlName="orderDate">
+                    </div>
+
+                    <button type="submit" class="btn btn-success w-100" [disabled]="orderForm.invalid || loading">
+                        <span *ngIf="loading" class="spinner-border spinner-border-sm me-1"></span>
+                        <i class="bi bi-check-circle me-1" *ngIf="!loading"></i> Place Order
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-7">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white">
+                <h5 class="card-title mb-0">Today's Orders</h5>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Order #</th>
+                                <th>Patient</th>
+                                <th>Test</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let order of todayOrders">
+                                <td><small class="fw-bold">{{ order.orderNumber }}</small></td>
+                                <td>
+                                    {{ order.patientName }}<br>
+                                    <small class="text-muted">{{ order.phone }}</small>
+                                </td>
+                                <td>{{ order.testName }}</td>
+                                <td>
+                                    <span class="badge"
+                                        [ngClass]="{'bg-warning text-dark': order.status === 'PENDING', 'bg-success': order.status === 'COMPLETED'}">
+                                        {{ order.status }}
+                                    </span>
+                                </td>
+                            </tr>
+                            <tr *ngIf="todayOrders.length === 0">
+                                <td colspan="4" class="text-center py-4 text-muted">No orders found for today.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

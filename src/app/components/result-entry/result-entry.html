@@ -1,0 +1,101 @@
+<div class="row">
+    <div class="col-md-12 mb-4">
+        <div class="card shadow-sm border-0">
+            <div class="card-body bg-light">
+                <h2 class="h4 mb-0 text-primary d-flex align-items-center">
+                    <i class="bi bi-journal-medical me-2"></i> Result Entry
+                </h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                <h5 class="card-title mb-0">Pending Orders</h5>
+                <button class="btn btn-sm btn-outline-primary" (click)="loadPendingOrders()" [disabled]="loading">
+                    <i class="bi bi-arrow-clockwise"></i> Refresh
+                </button>
+            </div>
+            <div class="card-body p-0">
+                <div class="list-group list-group-flush">
+                    <button type="button" *ngFor="let order of pendingOrders" (click)="selectOrder(order)"
+                        class="list-group-item list-group-item-action p-3"
+                        [class.active]="selectedOrder?.id === order.id">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h6 class="mb-1 fw-bold">#{{ order.orderNumber }}</h6>
+                            <small>{{ order.orderDate | date:'shortDate' }}</small>
+                        </div>
+                        <p class="mb-1">{{ order.patientName }}</p>
+                        <small class="d-flex align-items-center">
+                            <i class="bi bi-flask me-1 text-primary"></i> {{ order.testName }}
+                        </small>
+                    </button>
+
+                    <div *ngIf="pendingOrders.length === 0" class="p-5 text-center text-muted">
+                        <i class="bi bi-check-all fs-1 d-block mb-2"></i>
+                        All orders are processed!
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-white">
+                <h5 class="card-title mb-0">Enter Results</h5>
+            </div>
+            <div class="card-body">
+                <div *ngIf="successMessage" class="alert alert-success alert-dismissible fade show">
+                    {{ successMessage }}
+                    <button type="button" class="btn-close" (click)="successMessage = ''"></button>
+                </div>
+
+                <div *ngIf="selectedOrder; else noSelection" class="fade show">
+                    <div class="alert alert-info border-0 shadow-sm mb-4">
+                        <h6 class="alert-heading fw-bold"><i class="bi bi-person-circle"></i> {{
+                            selectedOrder.patientName }}</h6>
+                        <hr>
+                        <p class="mb-0"><strong>Test:</strong> {{ selectedOrder.testName }}</p>
+                        <p class="mb-0"><strong>Order Date:</strong> {{ selectedOrder.orderDate | date:'fullDate' }}</p>
+                    </div>
+
+                    <form [formGroup]="resultForm" (ngSubmit)="onSubmit()">
+                        <div class="mb-3">
+                            <label class="form-label">Result Value</label>
+                            <input type="text" class="form-control form-control-lg" formControlName="resultValue"
+                                placeholder="e.g. 14.2 g/dL">
+                            <div *ngIf="resultForm.get('resultValue')?.touched && resultForm.get('resultValue')?.invalid"
+                                class="text-danger small">
+                                Result value is required.
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Technician Notes</label>
+                            <textarea class="form-control" formControlName="technicianNotes" rows="3"
+                                placeholder="Any additional observations..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100 btn-lg shadow-sm"
+                            [disabled]="resultForm.invalid || loading">
+                            <span *ngIf="loading" class="spinner-border spinner-border-sm me-1"></span>
+                            <i class="bi bi-file-earmark-check me-1" *ngIf="!loading"></i> Complete & Save Result
+                        </button>
+
+                        <button type="button" class="btn btn-link w-100 mt-2 text-decoration-none"
+                            (click)="selectedOrder = null">Cancel</button>
+                    </form>
+                </div>
+
+                <ng-template #noSelection>
+                    <div class="text-center py-5">
+                        <i class="bi bi-pencil-square display-1 text-light"></i>
+                        <p class="text-muted mt-3">Select a pending order from the left to enter test results.</p>
+                    </div>
+                </ng-template>
+            </div>
+        </div>
+    </div>
+</div>
